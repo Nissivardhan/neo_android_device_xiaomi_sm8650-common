@@ -48,7 +48,10 @@ lib_fixups: lib_fixups_user_type = {
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/hw/init.qcom.rc': blob_fixup()
+        .regex_replace(r'(?m)^    #Create PERFD deamon related dirs\n(?:^    [^\n]*/data/vendor/perfd[^\n]*\n)+\n', '')
         .regex_replace(r'(?m)^    #Create IOP  deamon related dirs\n^    mkdir /data/vendor/iop[^\n]*\n\n', ''),
+    'vendor/etc/public.libraries.txt': blob_fixup()
+        .regex_replace(r'(?m)^libqti-perfd-client\.so\n', ''),
     'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml': blob_fixup()
         .regex_replace(
             r'(?m)^([ \t]*encodedFormats="[^"\n]*?) AUDIO_FORMAT_LHDC\b',
@@ -102,7 +105,6 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/hw/displayfeature.default.so',
         'vendor/lib64/libsnapdragoncolor-manager.so',
         'vendor/lib64/libdpps.so',
-        'vendor/bin/poweropt-service',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     (
