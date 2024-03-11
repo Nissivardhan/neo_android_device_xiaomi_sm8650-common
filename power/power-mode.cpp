@@ -32,11 +32,7 @@ typedef struct {
 #define XIAOMI_IOC_COMMON_DATA _IOW(TOUCH_MAGIC, COMMON_DATA_CMD, common_data_t)
 #define XIAOMI_IOC_SELECT_TOUCH_ID _IOW(TOUCH_MAGIC, SELECT_TOUCH_ID, unsigned long)
 
-namespace aidl {
-namespace android {
-namespace hardware {
-namespace power {
-namespace impl {
+namespace aidl::google::hardware::power::impl::pixel {
 
 using ::aidl::android::hardware::power::Mode;
 
@@ -69,8 +65,4 @@ bool setDeviceSpecificMode(Mode type, bool enabled) {
     }
 }
 
-}  // namespace impl
-}  // namespace power
-}  // namespace hardware
-}  // namespace android
-}  // namespace aidl
+}  // namespace aidl::google::hardware::power::impl::pixel

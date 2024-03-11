@@ -389,10 +389,12 @@ vendor.mm.enable.qcom_parser=16777215
 # Partition
 ro.product.property_source_order=odm,vendor,product,system_ext,system
 
-# Perf
+# Power
 ro.vendor.extension_library=libqti-perfd-client.so
-ro.vendor.perf-hal.ver=3.0
-ro.vendor.perf.scroll_opt=1
+vendor.powerhal.disp.idle_support=false
+vendor.powerhal.interaction.min=300
+vendor.powerhal.interaction.max=1000
+vendor.powerhal.interaction.offset=100
 
 # QCOM
 persist.vendor.qcomsysd.enabled=1

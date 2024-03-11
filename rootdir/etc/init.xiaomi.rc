@@ -57,6 +57,8 @@ on post-fs-data
     mkdir /data/vendor/fpdump/qfs4008 0770 system system
 
 on property:vendor.post_boot.parsed=1
+    setprop vendor.powerhal.init 1
+
     # Set default thermal profile
     write /sys/class/thermal/thermal_message/sconfig 0
 
