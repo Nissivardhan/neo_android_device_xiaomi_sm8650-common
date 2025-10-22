@@ -47,6 +47,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/etc/init/hw/init.qcom.rc': blob_fixup()
+        .regex_replace(r'(?m)^    #Create IOP  deamon related dirs\n^    mkdir /data/vendor/iop[^\n]*\n\n', ''),
     'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml': blob_fixup()
         .regex_replace(
             r'(?m)^([ \t]*encodedFormats="[^"\n]*?) AUDIO_FORMAT_LHDC\b',
