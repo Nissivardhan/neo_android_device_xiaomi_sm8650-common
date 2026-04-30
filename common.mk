@@ -265,7 +265,8 @@ PRODUCT_PACKAGES += \
 
 # Parts
 PRODUCT_PACKAGES += \
-    XiaomiParts
+    XiaomiParts \
+    XiaomiTurboCharging
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -449,3 +450,4 @@ PRODUCT_PACKAGES += \
 # WiFi Display
 PRODUCT_PACKAGES += \
     libwfdaac_vendor
+
