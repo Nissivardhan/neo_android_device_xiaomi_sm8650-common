@@ -4,6 +4,7 @@ set_prop(vendor_init, vendor_touchfeature_prop)
 set_prop(vendor_init, vendor_fp_prop)
 set_prop(vendor_init, vendor_fp_vendor_prop)
 set_prop(vendor_init, vendor_fp_payment_prop)
+set_prop(vendor_init, vendor_displayfeature_prop)
 
 recovery_only(`
     allow vendor_init rootfs:system module_load;
