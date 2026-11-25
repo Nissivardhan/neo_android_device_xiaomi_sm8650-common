@@ -91,6 +91,8 @@
 
 # Modem
 /data/vendor/modem(/.*)?                                u:object_r:vendor_modem_data_file:s0
+/(vendor|system/vendor)/bin/mbnota              u:object_r:vendor_mbnota_exec:s0
+/data/vendor/mbnconfig(/.*)?                    u:object_r:vendor_firmware_data_file:s0
 
 # NFC
 /(odm|vendor/odm|vendor|system/vendor)/bin/hw/android\.hardware\.nqnfc-service\.nxp       u:object_r:hal_nfc_default_exec:s0
