@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_mode_option_vivid">鮮明</string>
+    <string name="color_mode_option_saturated">飽和</string>
+    <string name="color_mode_option_standard">標準</string>
+    <string name="color_mode_option_original">原色</string>
+    <string name="color_mode_option_p3">P3</string>
+    <string name="color_mode_option_srgb">sRGB</string>
+</resources>
