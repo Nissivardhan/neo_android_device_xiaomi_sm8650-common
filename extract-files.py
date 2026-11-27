@@ -42,10 +42,6 @@ lib_fixups: lib_fixups_user_type = {
     (
         'android.hardware.graphics.allocator-V1-ndk',
         'android.hardware.graphics.composer3-V2-ndk',
-        'libmilut',
-        'libmips',
-        'libmisr',
-        'libagmmixer',
         'vendor.qti.hardware.display.composer3-V1-ndk',
     ): lib_fixup_remove,
 }
@@ -69,6 +65,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libqcc_sdk.so', 
         'vendor/lib64/libqms_xiaomi.so',
         'vendor/lib64/libqms_client.so',
+        'vendor/lib64/libcne.so',
         'vendor/bin/qcc-vendor',
         'vendor/bin/xtra-daemon',
         'vendor/bin/qms',
