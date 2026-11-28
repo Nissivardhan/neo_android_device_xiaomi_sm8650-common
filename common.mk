@@ -280,7 +280,7 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set,qtipower,mode_ext_lib,//$(LOCAL_PATH):libpowermode-ext-xiaomi)
 
-ifneq ($(filter ruyi manet,$(TARGET_DEVICE)),)
+ifeq ($(filter ruyi manet,$(lastword $(subst _, ,$(TARGET_PRODUCT)))),)
 # PowerShare
 $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/qcom-battery/reverse_chg_mode)
 
