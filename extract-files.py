@@ -47,6 +47,15 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml': blob_fixup()
+        .regex_replace(
+            r'(?m)^([ \t]*encodedFormats="[^"\n]*?) AUDIO_FORMAT_LHDC\b',
+            r'\1',
+        )
+        .regex_replace(
+            r'href="/vendor/etc/bluetooth_qti_hearing_aid_audio_policy_configuration\.xml"',
+            'href="/vendor/etc/bluetooth_qti_audio_policy_configuration.xml"',
+        ),
     (
         'vendor/bin/hw/vendor.qti.media.c2@1.0-service',
         'vendor/bin/hw/vendor.dolby.media.c2@1.0-service',
