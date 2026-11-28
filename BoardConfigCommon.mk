@@ -101,17 +101,17 @@ BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
-TARGET_OPT_IN_OSS_KERNEL ?= false
-ifeq ($(TARGET_OPT_IN_OSS_KERNEL),true)
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 TARGET_NEEDS_DTBOIMAGE := true
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8650
-TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/pineapple_GKI.config \
-    vendor/xiaomi/sm8650_GKI.config \
-    vendor/$(PRODUCT_DEVICE)_GKI.config
+TARGET_KERNEL_CLANG_VERSION := r487747c
+TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
+TARGET_KERNEL_CONFIG_EXT += $(COMMON_PATH)/configs/kernel/oss.config
+MERGE_ALL_KERNEL_CONFIGS_AT_ONCE := true
+TARGET_KERNEL_ADDITIONAL_FLAGS += TARGET_BOARD_PLATFORM=$(TARGET_BOARD_PLATFORM)
+TARGET_MERGE_DTBS_WILDCARD := pineapple*-$(notdir $(DEVICE_PATH))
+TARGET_MERGE_DTBOS_WILDCARD := $(notdir $(DEVICE_PATH))*
 
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8650-modules
 TARGET_KERNEL_EXT_MODULES := \
@@ -140,21 +140,28 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/graphics-kernel \
     qcom/opensource/wlan/platform \
     qcom/opensource/wlan/qcacld-3.0/.kiwi_v2 \
-    qcom/opensource/wlan/qcacld-3.0/.qca6750 \
     qcom/opensource/bt-kernel \
     qcom/opensource/spu-kernel \
     qcom/opensource/mm-sys-kernel/ubwcp \
-    nxp/opensource/driver
+    nxp/opensource/driver \
+    xiaomi/touch-driver:kbuild
 
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load.system_dlkm))
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/configs/modules/modules.blocklist
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load.vendor_dlkm))
+KERNEL_MODULES_CONFIG := $(COMMON_PATH)/configs/modules/$(notdir $(DEVICE_PATH))
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULES_CONFIG)/modules.load.system_dlkm))
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULES_CONFIG)/modules.load.vendor_dlkm))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULES_CONFIG)/modules.load.first_stage))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULES_CONFIG)/modules.load.recovery))
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_MODULES_CONFIG)/modules.blocklist
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load.first_stage))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD  := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load.recovery))
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
+
+BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
 SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
-endif
+TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
+
+PRODUCT_COPY_FILES += \
+    $(KERNEL_MODULES_CONFIG)/modules.load.recovery:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.load.recovery \
+    $(KERNEL_MODULES_CONFIG)/modules.blocklist:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.blocklist \
+    $(KERNEL_MODULES_CONFIG)/modules.blocklist:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.blocklist
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
