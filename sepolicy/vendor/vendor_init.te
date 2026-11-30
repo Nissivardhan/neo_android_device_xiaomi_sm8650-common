@@ -2,6 +2,7 @@ set_prop(vendor_init, vendor_nfc_mi_prop)
 set_prop(vendor_init, vendor_thermal_normal_prop)
 set_prop(vendor_init, vendor_touchfeature_prop)
 set_prop(vendor_init, vendor_fp_prop)
+set_prop(vendor_init, vendor_fp_payment_prop)
 
 recovery_only(`
     allow vendor_init rootfs:system module_load;

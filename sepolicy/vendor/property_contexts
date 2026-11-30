@@ -151,6 +151,9 @@ ro.hardware.fp.                                 u:object_r:vendor_fp_prop:s0
 ro.hardware.fingerprint                         u:object_r:vendor_fp_prop:s0
 persist.vendor.fingerprint.                     u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.info                      u:object_r:vendor_fp_info_prop:s0
+persist.vendor.sys.fp.fod.location.X_Y          u:object_r:vendor_fp_payment_prop:s0 exact string
+persist.vendor.sys.fp.fod.size.width_height    u:object_r:vendor_fp_payment_prop:s0 exact string
+ro.hardware.fp.fod                              u:object_r:vendor_fp_payment_prop:s0 exact bool
 vendor.fingerprint.                             u:object_r:vendor_fp_prop:s0
 vendor.panel.display.                           u:object_r:vendor_fp_prop:s0
 vendor.panel.touch_vendor                       u:object_r:vendor_fp_info_prop:s0
