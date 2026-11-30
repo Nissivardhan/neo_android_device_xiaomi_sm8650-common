@@ -152,6 +152,7 @@ ro.hardware.fingerprint                         u:object_r:vendor_fp_prop:s0
 persist.vendor.fingerprint.                     u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.info                      u:object_r:vendor_fp_info_prop:s0
 persist.vendor.sys.fp.fod.location.X_Y          u:object_r:vendor_fp_payment_prop:s0 exact string
+persist.vendor.sys.fp.vendor                   u:object_r:vendor_fp_vendor_prop:s0 exact string
 persist.vendor.sys.fp.fod.size.width_height    u:object_r:vendor_fp_payment_prop:s0 exact string
 ro.hardware.fp.fod                              u:object_r:vendor_fp_payment_prop:s0 exact bool
 vendor.fingerprint.                             u:object_r:vendor_fp_prop:s0
@@ -164,7 +165,7 @@ ctl.vendor.hvdcp_opti                           u:object_r:vendor_hvdcp_opti_pro
 # Mlipay
 persist.vendor.sys.pay.fido                     u:object_r:vendor_payment_security_prop:s0
 persist.vendor.sys.pay.fido2                    u:object_r:vendor_payment_security_prop:s0
-persist.vendor.sys.pay.ifaa                     u:object_r:vendor_payment_security_prop:s0
+persist.vendor.sys.pay.ifaa                     u:object_r:vendor_ifaa_support_prop:s0 exact string
 vendor.sys.feature_state                        u:object_r:vendor_payment_security_prop:s0
 vendor.sys.rpmb_state                           u:object_r:vendor_payment_security_prop:s0
 

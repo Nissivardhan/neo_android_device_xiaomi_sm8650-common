@@ -1007,6 +1007,9 @@ odm/lib64/MLPD_3.pickle
 odm/lib64/MLPD_4.pickle
 odm/lib64/MLPD_5.pickle
 
+# IFAA
+product/app/IFAAService/IFAAService.apk:product/app/XiaomiIFAAService/XiaomiIFAAService.apk
+
 # Mlipay
 odm/bin/fidoca
 odm/bin/mlipayd

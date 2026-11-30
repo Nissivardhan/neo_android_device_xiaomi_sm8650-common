@@ -1,0 +1,11 @@
+type vendor_ifaa_app, domain, coredomain;
+
+app_domain(vendor_ifaa_app)
+binder_use(vendor_ifaa_app)
+allow vendor_ifaa_app app_api_service:service_manager find;
+allow vendor_ifaa_app hal_mlipay_default:binder { call transfer };
+allow vendor_ifaa_app hal_mlipay_service:service_manager find;
+
+get_prop(vendor_ifaa_app, vendor_fp_payment_prop)
+get_prop(vendor_ifaa_app, vendor_ifaa_support_prop)
+get_prop(vendor_ifaa_app, vendor_fp_vendor_prop)
