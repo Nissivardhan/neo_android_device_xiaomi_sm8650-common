@@ -113,6 +113,29 @@
       "Value": "25"
     },
     {
+      "PowerHint": "LAUNCH",
+      "Type": "DoHint",
+      "Value": "LAUNCH_CPU_CEILING"
+    },
+    {
+      "PowerHint": "LAUNCH_CPU_CEILING",
+      "Node": "CpuMiddleMaxFreq",
+      "Duration": 2800,
+      "Value": "2131200"
+    },
+    {
+      "PowerHint": "LAUNCH_CPU_CEILING",
+      "Node": "CpuBigMaxFreq",
+      "Duration": 2800,
+      "Value": "2131200"
+    },
+    {
+      "PowerHint": "LAUNCH_CPU_CEILING",
+      "Node": "CpuPrimeMaxFreq",
+      "Duration": 2800,
+      "Value": "2169600"
+    },
+    {
       "PowerHint": "CAMERA_STREAMING_LOW",
       "Node": "LlccBwmonSampleMs",
       "Duration": 0,
