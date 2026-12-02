@@ -121,6 +121,12 @@
     },
     {
       "PowerHint": "LAUNCH_CPU_CEILING",
+      "Node": "CpuLittleMaxFreq",
+      "Duration": 2800,
+      "Value": "1804800"
+    },
+    {
+      "PowerHint": "LAUNCH_CPU_CEILING",
       "Node": "CpuMiddleMaxFreq",
       "Duration": 2800,
       "Value": "2131200"
