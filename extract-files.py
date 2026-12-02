@@ -47,6 +47,19 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/bin/init.kernel.post_boot-pineapple_default_2_3_2_1.sh': blob_fixup()
+        # Keep the different frequency floors used by early silicon.
+        .regex_replace(
+            r'(?m)^(else\n[ \t]+echo )\d+( > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq\n'
+            r'[ \t]+echo )\d+( > /sys/devices/system/cpu/cpufreq/policy2/scaling_min_freq\n'
+            r'[ \t]+echo \d+ > /sys/devices/system/cpu/cpufreq/policy5/scaling_min_freq\n'
+            r'[ \t]+echo )\d+( > /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq\nfi$)',
+            r'\g<1>0\g<2>0\g<3>0\g<4>',
+        )
+        .regex_replace(
+            r'(?m)^([ \t]*echo )0( > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us)$',
+            r'\g<1>500\g<2>',
+        ),
     'vendor/etc/init/hw/init.qcom.rc': blob_fixup()
         .regex_replace(r'(?m)^    #Create PERFD deamon related dirs\n(?:^    [^\n]*/data/vendor/perfd[^\n]*\n)+\n', '')
         .regex_replace(r'(?m)^    #Create IOP  deamon related dirs\n^    mkdir /data/vendor/iop[^\n]*\n\n', ''),
