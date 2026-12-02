@@ -28,7 +28,8 @@
         "33",
         "4"
       ],
-      "DefaultIndex": 2
+      "DefaultIndex": 0,
+      "ResetOnInit": true
     },
     {
       "Name": "LlccBwmonIoPercent",
@@ -47,7 +48,8 @@
         "33",
         "4"
       ],
-      "DefaultIndex": 2
+      "DefaultIndex": 0,
+      "ResetOnInit": true
     },
     {
       "Name": "DdrBwmonIoPercent",
