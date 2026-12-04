@@ -61,6 +61,15 @@
       "DefaultIndex": 1
     },
     {
+      "Name": "CpuLittleMinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+      "Values": [
+        "364800"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
       "Name": "CpuLittleMaxFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
@@ -69,6 +78,15 @@
         "9999999"
       ],
       "DefaultIndex": 2
+    },
+    {
+      "Name": "CpuMiddleMinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy2/scaling_min_freq",
+      "Values": [
+        "499200"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
     },
     {
       "Name": "CpuMiddleMaxFreq",
@@ -81,6 +99,15 @@
       "DefaultIndex": 2
     },
     {
+      "Name": "CpuBigMinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy5/scaling_min_freq",
+      "Values": [
+        "499200"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
       "Name": "CpuBigMaxFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy5/scaling_max_freq",
       "Values": [
@@ -89,6 +116,15 @@
         "9999999"
       ],
       "DefaultIndex": 2
+    },
+    {
+      "Name": "CpuPrimeMinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq",
+      "Values": [
+        "480000"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
     },
     {
       "Name": "CpuPrimeMaxFreq",
